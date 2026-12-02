@@ -50,7 +50,7 @@ export async function listEvents(provider?: string, limit = 10) {
     eventId: e.eventId,
     title: e.metadata?.title,
     provider: e.markets?.[0]?.provider,
-    markets: (e.markets || []).map((m: any) => ({ marketId: m.marketId, title: m.title, status: m.status })),
+    markets: (e.markets || []).map((m: any) => ({ marketId: m.marketId, title: m.title, status: m.status, closeTime: num(m.closeTime) })),
   }));
 }
 
@@ -67,7 +67,8 @@ export async function fetchMarket(input: string): Promise<MarketSnapshot> {
   } else {
     market = await fetchMarketRaw(parsed.id);
     const bisonEvent = market.marketId?.match(/^(BISON-[^-]+)-(UP|DOWN)$/i)?.[1];
-    if (bisonEvent) event = await fetchEventRaw(bisonEvent).catch(() => undefined);
+    const evId = bisonEvent || market.eventId;
+    if (evId) event = await fetchEventRaw(evId).catch(() => undefined);
   }
 
   const ob = await fetchOrderbook(market.marketId);

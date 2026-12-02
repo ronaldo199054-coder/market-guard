@@ -4,6 +4,10 @@
 
 > Built for the [Solana Perps & Prediction Markets hackathon](https://hackathons.solana.com/hackathons/perps-and-prediction-markets).
 
+![Market Guard web page: live check of a Jupiter Forecast round](docs/screenshot.png)
+
+The web page lists live Solana-native (Jupiter Forecast) and Polymarket-via-Jupiter markets, scores any one in a few seconds, and can scan and rank several live markets at once (`/api/scan`). Each check links every on-chain account it read to Solscan.
+
 ## The problem
 
 Prediction markets on Solana are multiplying: Solana-native rounds (Jupiter Forecast), Polymarket and Kalshi markets routed to Solana wallets, and long-tail markets anyone can create. Before trading, a user has no quick way to answer:

@@ -23,7 +23,24 @@ createServer(async (req, res) => {
       if (!market) return send(res, 400, { error: "missing ?market=" });
       return send(res, 200, await scoreMarket(market));
     }
-    if (url.pathname === "/api/list") return send(res, 200, await listEvents(url.searchParams.get("provider") || undefined, 8));
+    if (url.pathname === "/api/scan") {
+      // Score the first market of several live events, a few at a time (public RPC is rate-limited).
+      const provider = url.searchParams.get("provider") || undefined;
+      const n = Math.min(Number(url.searchParams.get("n") || 6), 10);
+      const events = await listEvents(provider, n);
+      const ids: string[] = events.map((e: any) => e.markets?.find((m: any) => m.status === "open")?.marketId || e.markets?.[0]?.marketId).filter(Boolean);
+      const out: any[] = [];
+      for (let i = 0; i < ids.length; i += 3) {
+        const batch = await Promise.all(ids.slice(i, i + 3).map((id) => scoreMarket(id).then(
+          (r) => ({ marketId: id, eventTitle: r.market.eventTitle, marketTitle: r.market.marketTitle, provider: r.market.provider,
+            score: r.score, grade: r.grade, top: r.summary[0] || "", dims: r.checks.filter((c) => c.weight > 0).map((c) => ({ id: c.id, risk: c.risk })) }),
+          (e) => ({ marketId: id, error: String(e.message || e) }))));
+        out.push(...batch);
+      }
+      out.sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
+      return send(res, 200, out);
+    }
+    if (url.pathname === "/api/list") return send(res, 200, await listEvents(url.searchParams.get("provider") || undefined, 12));
     const path = normalize(url.pathname === "/" ? "/index.html" : url.pathname).replace(/^(\.\.[/\\])+/, "");
     const file = await readFile(join(DIST, path)).catch(() => null);
     if (!file) { res.writeHead(404); return res.end("Not found. Build the page first: npm run web:build"); }

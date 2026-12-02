@@ -8,15 +8,25 @@
 </head>
 <body>
   <main>
-    <h1>Market Guard</h1>
-    <p class="lede">Paste a Solana prediction market (Jupiter Prediction market id, event id, or link). Get a 0–100 risk score with plain-English reasons before you trade.</p>
+    <header>
+      <div class="logo">◈</div>
+      <div>
+        <h1>Market Guard</h1>
+        <p class="lede">Check a prediction market before you trade it. One score, 0–100, with the reasons in plain English.</p>
+      </div>
+    </header>
     <form id="f">
-      <input id="q" placeholder="e.g. BISON-…-UP or POLY-3215008" autocomplete="off" />
+      <input id="q" placeholder="Market id, event id, or link (e.g. POLY-3215008, BISON-…-UP)" autocomplete="off" />
       <button>Check</button>
     </form>
-    <div id="examples"></div>
+    <nav class="tabs">
+      <button data-p="bisonfi" class="on">Solana-native (Jupiter Forecast)</button>
+      <button data-p="polymarket">Polymarket via Jupiter</button>
+      <button id="scan" class="ghost">Scan &amp; rank live markets</button>
+    </nav>
+    <div id="list"></div>
     <section id="out"></section>
-    <footer>Data: Jupiter Prediction API (public) + Solana mainnet RPC. Not financial advice.</footer>
+    <footer>Data: Jupiter Prediction API (public, keyless) and Solana mainnet RPC, read live. No wallet, no keys. Not financial advice.</footer>
   </main>
   <script type="module" src="./main.ts"></script>
 </body>
