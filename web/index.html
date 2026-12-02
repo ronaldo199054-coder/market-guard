@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Market Guard — risk check for Solana prediction markets</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main>
+    <h1>Market Guard</h1>
+    <p class="lede">Paste a Solana prediction market (Jupiter Prediction market id, event id, or link). Get a 0–100 risk score with plain-English reasons before you trade.</p>
+    <form id="f">
+      <input id="q" placeholder="e.g. BISON-…-UP or POLY-3215008" autocomplete="off" />
+      <button>Check</button>
+    </form>
+    <div id="examples"></div>
+    <section id="out"></section>
+    <footer>Data: Jupiter Prediction API (public) + Solana mainnet RPC. Not financial advice.</footer>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

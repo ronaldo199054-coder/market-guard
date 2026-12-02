@@ -1,0 +1,22 @@
+{
+  "venue": "jupiter-prediction",
+  "provider": "bisonfi",
+  "marketId": "BISON-ztENdQoYbwiE17kQipCykQWdRG8NiSP3rWKULz4uzjd-UP",
+  "eventId": "BISON-ztENdQoYbwiE17kQipCykQWdRG8NiSP3rWKULz4uzjd",
+  "eventTitle": "Bitcoin Up/Down (5m)",
+  "marketTitle": "Up",
+  "category": "crypto",
+  "status": "open",
+  "openTime": 1796246700,
+  "closeTime": 1796247000,
+  "rules": "This market will resolve to \"Up\" if the Bitcoin price at the end of the time range specified in the title is greater than or equal to the price at the beginning of that range. Otherwise, it will resolve to \"Down\".\nThe resolution source for this market is information from Chainlink, specifically the BTC/USD data stream available at https://data.chain.link/streams/btc-usd.\nPlease note that this market is about the price according to Chainlink data stream BTC/USD, not according to other sources or spot markets.",
+  "rulesSecondary": "",
+  "eventVolumeUsd": 0,
+  "eventVolume24hUsd": 0,
+  "onchain": {
+    "marketPda": "ztENdQoYbwiE17kQipCykQWdRG8NiSP3rWKULz4uzjd",
+    "outcomeMint": "5YmdzKQvUhFrmJTf6FGCkpuPZWz8PqxdH8WXUVSfrG7d",
+    "tokenProgram": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+  },
+  "fetchedAt": "2026-12-02T02:42:34.932Z"
+}

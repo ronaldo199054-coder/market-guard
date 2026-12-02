@@ -1,0 +1,27 @@
+MARKET GUARD  25 bps increase
+  POLY-3215008  (jupiter-prediction, provider polymarket, status open)
+  closes 2026-12-09T23:59:00.000Z
+
+RISK SCORE: 35/100  [MODERATE]
+  • This Polymarket-routed market has no Solana accounts to verify; positions depend on an off-chain venue and Jupiter's custody of it.
+  • Settlement happens on Polymarket (off Solana); Solana holders rely on Jupiter's bridge of that outcome.
+
+Resolution & oracle — risk 5/100 (weight 0.35)
+     Resolution source is an official government / institutional source.
+     Source link(s): https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm, https://www.federalreserve.gov/monetarypolicy/openmarket.htm
+     Rules spell out 2 edge cases (cancellation, ties, rounding…).
+  -  Settlement happens on Polymarket (off Solana); Solana holders rely on Jupiter's bridge of that outcome.
+
+Liquidity & manipulation — risk 10/100 (weight 0.35)
+     Tight spread (0.1¢).
+     Deep book: $1.81M within 5¢ of the price.
+     Moving the price 10¢ would cost roughly $59.3k.
+
+Program & creator (on-chain) — risk 50/100 (weight 0.2)
+  !  This Polymarket-routed market has no Solana accounts to verify; positions depend on an off-chain venue and Jupiter's custody of it.
+
+Price vs reality (stub) — risk 0/100 (not scored)
+     Market implies 93.3% for "25 bps increase".
+     Independent reference comparison not implemented yet; not counted in the score.
+
+data fetched 2026-12-02T02:43:20.525Z

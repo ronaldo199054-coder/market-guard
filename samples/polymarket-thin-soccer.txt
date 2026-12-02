@@ -1,0 +1,29 @@
+MARKET GUARD  Newcastle United FC
+  POLY-7328039-1  (jupiter-prediction, provider polymarket, status open)
+  closes 2026-12-02T20:15:00.000Z
+
+RISK SCORE: 63/100  [ELEVATED]
+  • Wide spread: 95.0¢ between best bid and ask.
+  • Only $0 of orders within 5¢ of the price; easy to move.
+  • Resolves on a "consensus of credible reporting", which leaves room for judgement calls.
+  • This Polymarket-routed market has no Solana accounts to verify; positions depend on an off-chain venue and Jupiter's custody of it.
+
+Resolution & oracle — risk 32/100 (weight 0.35)
+  -  Rules name a resolution source, but not a machine-verifiable oracle.
+     Source link(s): https://www.premierleague.com/
+  !  Resolves on a "consensus of credible reporting", which leaves room for judgement calls.
+     Rules spell out 6 edge cases (cancellation, ties, rounding…).
+  -  Settlement happens on Polymarket (off Solana); Solana holders rely on Jupiter's bridge of that outcome.
+
+Liquidity & manipulation — risk 90/100 (weight 0.35)
+  !! Wide spread: 95.0¢ between best bid and ask.
+  !! Only $0 of orders within 5¢ of the price; easy to move.
+
+Program & creator (on-chain) — risk 50/100 (weight 0.2)
+  !  This Polymarket-routed market has no Solana accounts to verify; positions depend on an off-chain venue and Jupiter's custody of it.
+
+Price vs reality (stub) — risk 0/100 (not scored)
+     Market implies 52.5% for "Newcastle United FC".
+     Independent reference comparison not implemented yet; not counted in the score.
+
+data fetched 2026-12-02T02:43:21.371Z

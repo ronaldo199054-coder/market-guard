@@ -1,0 +1,24 @@
+{
+  "name": "market-guard",
+  "version": "0.1.0",
+  "description": "Risk checker for Solana prediction markets: 0-100 score with plain-English reasons.",
+  "scripts": {
+    "check": "tsx src/cli.ts",
+    "start": "tsx src/server.ts",
+    "web:build": "vite build --config web/vite.config.ts",
+    "web:dev": "vite --config web/vite.config.ts",
+    "typecheck": "tsc -p ."
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
+  },
+  "type": "module",
+  "private": true,
+  "bin": {
+    "market-guard": "src/cli.ts"
+  }
+}

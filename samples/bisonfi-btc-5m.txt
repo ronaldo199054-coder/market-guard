@@ -1,0 +1,33 @@
+MARKET GUARD  Bitcoin Up/Down (5m) / Up
+  BISON-ztENdQoYbwiE17kQipCykQWdRG8NiSP3rWKULz4uzjd-UP  (jupiter-prediction, provider bisonfi, status open)
+  closes 2026-12-02T21:30:00.000Z
+
+RISK SCORE: 42/100  [MODERATE]
+  • No public order book for this market, so depth can't be verified (pool / round-based market).
+  • Venue reports only $0 traded on this event in the last 24h.
+  • Market program 2sVc…8nY3 is upgradeable by a single key (2SoQ…myt1); the code can change at any time.
+  • Outcome token has a permanent delegate (bdGd…qPfj) that can move or burn anyone's tokens. Normal for auto-settling markets, but it is full issuer control.
+
+Resolution & oracle — risk 15/100 (weight 0.35)
+     Resolution source is an on-chain price oracle.
+     Source link(s): https://data.chain.link/streams/btc-usd
+  -  Rules don't say what happens in edge cases (delay, cancellation, ties).
+
+Liquidity & manipulation — risk 50/100 (weight 0.35)
+  !  No public order book for this market, so depth can't be verified (pool / round-based market).
+  !  Venue reports only $0 traded on this event in the last 24h.
+
+Program & creator (on-chain) — risk 60/100 (weight 0.2)
+  !  Market program 2sVc…8nY3 is upgradeable by a single key (2SoQ…myt1); the code can change at any time.
+     Program last upgraded 132 days ago.
+  -  Market account has only 2 transaction(s) on-chain.
+  !  Outcome token has a permanent delegate (bdGd…qPfj) that can move or burn anyone's tokens. Normal for auto-settling markets, but it is full issuer control.
+     Outcome token has no freeze authority.
+     Mint authority bdGd…qPfj (expected: the market program issues shares).
+  -  0 outcome tokens outstanding.
+
+Price vs reality (stub) — risk 0/100 (not scored)
+     No live price available.
+     Independent reference comparison not implemented yet; not counted in the score.
+
+data fetched 2026-12-02T02:43:11.850Z

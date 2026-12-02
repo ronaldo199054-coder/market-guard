@@ -1,0 +1,15 @@
+:root { font-family: system-ui, sans-serif; color: #e8e8ef; background: #0e0f14; }
+main { max-width: 760px; margin: 40px auto; padding: 0 16px; }
+h1 { margin: 0 0 4px; } .lede { color: #a9abb8; }
+form { display: flex; gap: 8px; margin: 16px 0 8px; }
+input { flex: 1; padding: 10px 12px; border-radius: 8px; border: 1px solid #333645; background: #171923; color: inherit; font-size: 15px; }
+button { padding: 10px 18px; border-radius: 8px; border: 0; background: #9945ff; color: white; font-weight: 600; cursor: pointer; }
+#examples button { background: #232634; font-weight: 400; font-size: 12px; padding: 6px 10px; margin: 0 6px 6px 0; }
+.score { display: flex; align-items: center; gap: 16px; margin: 20px 0; }
+.dial { font-size: 44px; font-weight: 800; width: 110px; height: 110px; border-radius: 50%; display: grid; place-items: center; border: 6px solid; }
+.LOW { border-color: #14f195; color: #14f195; } .MODERATE { border-color: #f5c542; color: #f5c542; }
+.ELEVATED { border-color: #ff8c42; color: #ff8c42; } .HIGH { border-color: #ff4d6d; color: #ff4d6d; }
+.card { background: #171923; border: 1px solid #262938; border-radius: 10px; padding: 12px 16px; margin: 10px 0; }
+.card h3 { margin: 0 0 6px; font-size: 15px; display: flex; justify-content: space-between; }
+.card li { margin: 4px 0; color: #c9cbd6; } li.high { color: #ff8fa3; } li.medium { color: #ffc58f; } li.info { color: #8d90a0; }
+.muted { color: #8d90a0; font-size: 13px; } footer { margin-top: 32px; color: #6c6f7e; font-size: 12px; }
