@@ -4,6 +4,8 @@
 
 > Built for the [Solana Perps & Prediction Markets hackathon](https://hackathons.solana.com/hackathons/perps-and-prediction-markets).
 
+**Demo video (76 s):** [docs/demo.mp4](docs/demo.mp4), recorded on live mainnet data, 2026-12-02.
+
 ![Market Guard web page: live check of a Jupiter Forecast round](docs/screenshot.png)
 
 The web page lists live Solana-native (Jupiter Forecast) and Polymarket-via-Jupiter markets, scores any one in a few seconds, and can scan and rank several live markets at once (`/api/scan`). Each check links every on-chain account it read to Solscan.
