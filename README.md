@@ -4,7 +4,7 @@
 
 > Built for the [Solana Perps & Prediction Markets hackathon](https://hackathons.solana.com/hackathons/perps-and-prediction-markets).
 
-**Demo video (98 s, narrated):** [docs/demo.mp4](docs/demo.mp4), recorded on live mainnet data, 2026-12-02.
+**Demo video (98 s, narrated):** [YouTube](https://youtu.be/srQHwR7Xs_4) · [docs/demo.mp4](docs/demo.mp4), recorded on live mainnet data, 2026-12-02.
 
 ![Market Guard web page: live check of a Jupiter Forecast round](docs/screenshot.png)
 
