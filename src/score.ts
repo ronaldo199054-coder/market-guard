@@ -5,6 +5,8 @@ import { checkResolution } from "./checks/resolution.js";
 import { checkLiquidity } from "./checks/liquidity.js";
 import { checkOnchain } from "./checks/onchain.js";
 import { checkDivergence } from "./checks/divergence.js";
+import { checkLongTail } from "./checks/longtail.js";
+import { gatherCoinGecko, type CgContext } from "./sources/cgContext.js";
 import type { MarketSnapshot } from "./types.js";
 
 export function combine(checks: CheckResult[]): number {
@@ -19,7 +21,11 @@ export function combine(checks: CheckResult[]): number {
 export const grade = (s: number): RiskReport["grade"] => (s >= 70 ? "HIGH" : s >= 50 ? "ELEVATED" : s >= 25 ? "MODERATE" : "LOW");
 
 export async function scoreSnapshot(market: MarketSnapshot): Promise<RiskReport> {
-  const checks = [checkResolution(market), checkLiquidity(market), await checkOnchain(market), checkDivergence(market)];
+  const [onchain, cg] = await Promise.all([
+    checkOnchain(market),
+    gatherCoinGecko(market).catch((e): CgContext | undefined => { console.error("coingecko:", e?.message || e); return undefined; }),
+  ]);
+  const checks = [checkResolution(market), checkLiquidity(market), onchain, checkDivergence(market, cg), checkLongTail(market, cg)];
   const score = combine(checks);
   const rank = { high: 3, medium: 2, low: 1, info: 0 } as const;
   const summary = checks

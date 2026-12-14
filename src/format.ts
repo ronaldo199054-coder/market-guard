@@ -14,6 +14,13 @@ export function formatReport(r: RiskReport): string {
     L.push("");
     L.push(`${c.title} — risk ${c.risk}/100${c.weight ? ` (weight ${c.weight})` : " (not scored)"}`);
     for (const f of c.findings) L.push(`  ${icon[f.severity]} ${f.text}`);
+    const d: any = c.data || {};
+    if (c.id === "divergence" && d.modelProbability !== undefined)
+      L.push(`     [CoinGecko] spot ${d.spotUsed} · vol ${(d.sigma * 100).toFixed(0)}%/yr · model ${(d.modelProbability * 100).toFixed(1)}% vs market ${(d.impliedProbability * 100).toFixed(1)}%`);
+    if (c.id === "longtail" && d.topPools?.length) {
+      L.push(`     [CoinGecko on-chain] Solana mint ${d.solanaMint}`);
+      for (const p of d.topPools.slice(0, 3)) L.push(`       ${String(p.name).padEnd(22)} ${String(p.dex || "").padEnd(16)} liq $${Math.round(p.liquidityUsd || 0).toLocaleString("en-US")}  vol24h $${Math.round(p.volume24hUsd || 0).toLocaleString("en-US")}`);
+    }
   }
   L.push("");
   L.push(`data fetched ${m.fetchedAt}`);

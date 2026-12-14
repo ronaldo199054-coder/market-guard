@@ -42,14 +42,16 @@ async function fetchOrderbook(id: string) {
 }
 
 /** List a few live events, used by `--list` and the web page's examples. */
-export async function listEvents(provider?: string, limit = 10) {
+export async function listEvents(provider?: string, limit = 10, category?: string) {
   const q = new URLSearchParams();
   if (provider) q.set("provider", provider);
+  if (category) { q.set("category", category); q.set("end", String(Math.max(limit, 10))); }
   const d = await getJson<any>(`${JUP_BASE}/events?${q}`);
   return (d.data || []).slice(0, limit).map((e: any) => ({
     eventId: e.eventId,
     title: e.metadata?.title,
     provider: e.markets?.[0]?.provider,
+    category: e.category,
     markets: (e.markets || []).map((m: any) => ({ marketId: m.marketId, title: m.title, status: m.status, closeTime: num(m.closeTime) })),
   }));
 }
@@ -92,6 +94,7 @@ export async function fetchMarket(input: string): Promise<MarketSnapshot> {
     eventTitle: event?.metadata?.title,
     marketTitle: market.title,
     category: event?.category,
+    subcategory: event?.subcategory || undefined,
     status: market.status,
     openTime: num(market.openTime),
     closeTime: num(market.closeTime),
@@ -110,4 +113,28 @@ export async function fetchMarket(input: string): Promise<MarketSnapshot> {
     url: event?.metadata?.slug && market.provider === "polymarket" ? `https://polymarket.com/event/${event.metadata.slug}` : undefined,
     fetchedAt: new Date().toISOString(),
   };
+}
+
+/**
+ * Crypto price markets for the CoinGecko view: scans several pages of the crypto category, keeps
+ * price questions ("What price will X hit", "X above ___ on", "X price on", "When will X hit"),
+ * one event per asset, long-tail assets first.
+ */
+export async function listCryptoPriceEvents(limit = 16, majors: Set<string> = new Set()) {
+  const pages = await Promise.all([0, 50, 100, 150, 200, 250].map((s) =>
+    getJson<any>(`${JUP_BASE}/events?category=crypto&start=${s}&end=${s + 50}`).catch(() => ({ data: [] }))));
+  const seen = new Set<string>();
+  const out: any[] = [];
+  for (const e of pages.flatMap((p) => p.data || [])) {
+    const t: string = e.metadata?.title || "";
+    const a = t.match(/^What price will (.+?) hit\b/i)?.[1] || t.match(/^(.+?) above _+ on /i)?.[1] || t.match(/^(.+?) price on /i)?.[1] || t.match(/^When will (.+?) hit\b/i)?.[1];
+    if (!a || seen.has(a.toLowerCase())) continue;
+    const open = (e.markets || []).filter((m: any) => m.status === "open");
+    if (!open.length) continue;
+    seen.add(a.toLowerCase());
+    out.push({ eventId: e.eventId, title: t, asset: a, provider: e.markets?.[0]?.provider, category: e.category,
+      longTail: !majors.has(a.toLowerCase().replace(/^\$/, "")),
+      markets: open.map((m: any) => ({ marketId: m.marketId, title: m.title, status: m.status, closeTime: num(m.closeTime) })) });
+  }
+  return out.sort((x, y) => Number(y.longTail) - Number(x.longTail)).slice(0, limit);
 }

@@ -1,0 +1,39 @@
+MARKET GUARD  What price will Solana hit in December? / ↑ 60
+  POLY-7729424  (jupiter-prediction, provider polymarket, status open)
+  closes 2027-01-01T05:00:00.000Z
+
+RISK SCORE: 41/100  [MODERATE]
+  • Moving the price 10¢ would cost roughly $2.0k.
+  • $10.2k of orders within 5¢ of the price.
+  • This Polymarket-routed market has no Solana accounts to verify; positions depend on an off-chain venue and Jupiter's custody of it.
+  • Rules name a resolution source, but not a machine-verifiable oracle.
+
+Resolution & oracle — risk 40/100 (weight 0.35)
+  -  Rules name a resolution source, but not a machine-verifiable oracle.
+     Source link(s): https://www.binance.com/en/trade/SOL_USDT
+  -  Rules don't say what happens in edge cases (delay, cancellation, ties).
+  -  Settlement happens on Polymarket (off Solana); Solana holders rely on Jupiter's bridge of that outcome.
+
+Liquidity & manipulation — risk 50/100 (weight 0.35)
+     Tight spread (2.0¢).
+  !  $10.2k of orders within 5¢ of the price.
+  !! Moving the price 10¢ would cost roughly $2.0k.
+     Event traded $9.9k in the last 24h.
+
+Program & creator (on-chain) — risk 50/100 (weight 0.2)
+  !  This Polymarket-routed market has no Solana accounts to verify; positions depend on an off-chain venue and Jupiter's custody of it.
+
+Price vs probability (CoinGecko) — risk 10/100 (weight 0.15)
+     CoinGecko spot SOL $57.38 (24h +0.1%), realised volatility 69%/yr.
+     Market implies 78.0% that SOL trades at or above $60.00 before 2027-01-01 05:00 UTC; a CoinGecko-based reference model gives 77.1% (gap 1 pts).
+     Settles on any 1-minute high/low, so brief wicks count: the true chance of a touch is somewhat above a daily-close model.
+     [CoinGecko] spot 57.38 · vol 69%/yr · model 77.1% vs market 78.0%
+
+Long-tail token risk (CoinGecko on-chain) — risk 0/100 (not scored)
+     SOL is a top-100 asset (#7 by market cap on CoinGecko); its deepest Solana pool is SOL / USDC on orca with $14.17M liquidity. Not a long-tail token; not scored.
+     [CoinGecko on-chain] Solana mint So11111111111111111111111111111111111111112
+       SOL / USDC             orca             liq $14,168,816  vol24h $40,637,457
+       SOL / USDC             raydium          liq $9,362,687  vol24h $1,438,969
+       SOL / USDC             raydium-clmm     liq $4,983,409  vol24h $7,773,217
+
+data fetched 2026-12-14T01:48:58.884Z

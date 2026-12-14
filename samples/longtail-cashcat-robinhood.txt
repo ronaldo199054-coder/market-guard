@@ -1,0 +1,37 @@
+MARKET GUARD  What price will CASHCAT hit in 2026? / ↑ 0.30
+  POLY-4389602  (jupiter-prediction, provider polymarket, status open)
+  closes 2027-01-01T04:59:00.000Z
+
+RISK SCORE: 70/100  [HIGH]
+  • Wide spread: 32.0¢ between best bid and ask.
+  • Only $0 of orders within 5¢ of the price; easy to move.
+  • Venue reports only $0 traded on this event in the last 24h.
+  • This Polymarket-routed market has no Solana accounts to verify; positions depend on an off-chain venue and Jupiter's custody of it.
+
+Resolution & oracle — risk 40/100 (weight 0.35)
+  -  Rules name a resolution source, but not a machine-verifiable oracle.
+     Source link(s): https://dexscreener.com/robinhood/0xa70fc67c9f69da90b63a0e4c05d229954574e313
+  -  Rules don't say what happens in edge cases (delay, cancellation, ties).
+  -  Settlement happens on Polymarket (off Solana); Solana holders rely on Jupiter's bridge of that outcome.
+
+Liquidity & manipulation — risk 100/100 (weight 0.35)
+  !! Wide spread: 32.0¢ between best bid and ask.
+  !! Only $0 of orders within 5¢ of the price; easy to move.
+  !  Venue reports only $0 traded on this event in the last 24h.
+
+Program & creator (on-chain) — risk 50/100 (weight 0.2)
+  !  This Polymarket-routed market has no Solana accounts to verify; positions depend on an off-chain venue and Jupiter's custody of it.
+
+Price vs probability (CoinGecko) — risk 55/100 (weight 0.15)
+     CoinGecko spot CASHCAT $0.0513 (24h -4.1%), realised volatility 187%/yr.
+  !  Market implies 17.0% that CASHCAT trades at or above $0.3000 before 2027-01-01 04:59 UTC; a CoinGecko-based reference model gives <0.1% (gap 17 pts).
+  -  The market is pricier than spot and volatility justify: thin books, stale quotes or a crowd betting on a move. Ask what it knows before buying YES.
+     Settles on any 1-minute high/low, so brief wicks count: the true chance of a touch is somewhat above a daily-close model.
+     [CoinGecko] spot 0.0507292527905099 · vol 187%/yr · model 0.0% vs market 17.0%
+
+Long-tail token risk (CoinGecko on-chain) — risk 30/100 (weight 0.25)
+  !  CASHCAT is a long-tail asset (unranked on CoinGecko) but CoinGecko lists no Solana token for it, so its on-chain liquidity can't be checked here.
+     Resolves on one pool: CASHCAT / WETH 1% on uniswap-v3-robinhood (robinhood chain, not Solana), $875.5k liquidity, $69.3k 24h volume, 1m candles.
+     Reaching $0.3000 (+491%) in the resolution pool would take roughly $626.8k of buying, far more than the $300 traded here.
+
+data fetched 2026-12-14T01:47:26.115Z

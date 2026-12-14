@@ -1,0 +1,44 @@
+MARKET GUARD  What price will $ANSEM hit in 2026? / ↑ $0.6
+  POLY-2732603  (jupiter-prediction, provider polymarket, status open)
+  closes 2027-01-01T05:00:00.000Z
+
+RISK SCORE: 63/100  [ELEVATED]
+  • Only $157 of orders within 5¢ of the price; easy to move.
+  • Moving the price 10¢ would cost roughly $52.
+  • Venue reports only $0 traded on this event in the last 24h.
+  • This Polymarket-routed market has no Solana accounts to verify; positions depend on an off-chain venue and Jupiter's custody of it.
+
+Resolution & oracle — risk 40/100 (weight 0.35)
+  -  Rules name a resolution source, but not a machine-verifiable oracle.
+     Source link(s): https://dexscreener.com/solana/fnzky6x7entq1er3d225dqyt7ybfka4pskbmqhb8l3cc
+  -  Rules don't say what happens in edge cases (delay, cancellation, ties).
+  -  Settlement happens on Polymarket (off Solana); Solana holders rely on Jupiter's bridge of that outcome.
+
+Liquidity & manipulation — risk 90/100 (weight 0.35)
+     Tight spread (1.2¢).
+  !! Only $157 of orders within 5¢ of the price; easy to move.
+  !! Moving the price 10¢ would cost roughly $52.
+  !  Venue reports only $0 traded on this event in the last 24h.
+  -  Price is at an extreme (1.9%); small trades can still flip the displayed odds of the other side.
+
+Program & creator (on-chain) — risk 50/100 (weight 0.2)
+  !  This Polymarket-routed market has no Solana accounts to verify; positions depend on an off-chain venue and Jupiter's custody of it.
+
+Price vs probability (CoinGecko) — risk 10/100 (weight 0.15)
+     CoinGecko spot ANSEM $0.0179 (24h +2.5%), realised volatility 221%/yr.
+     Market implies 1.9% that ANSEM trades at or above $0.6000 before 2027-01-01 05:00 UTC; a CoinGecko-based reference model gives <0.1% (gap 2 pts).
+     Settles on any 1-minute high/low, so brief wicks count: the true chance of a touch is somewhat above a daily-close model.
+     [CoinGecko] spot 0.017667257815849956 · vol 221%/yr · model 0.0% vs market 1.9%
+
+Long-tail token risk (CoinGecko on-chain) — risk 25/100 (weight 0.25)
+     The Black Bull (ANSEM) on Solana, #1205 by market cap on CoinGecko: FDV $17.62M, liquidity $580.7k across its pools, 24h volume $205.0k.
+  !  5 other Solana tokens also trade as "ANSEM", 2 with more pool liquidity than the real one. Check the mint (9cRC…pump) before trading the token.
+     Oldest pool is 180 days old.
+     Resolves on one pool: ANSEM / SOL on pumpswap, $678.0k liquidity, $139.3k 24h volume, 1m candles.
+     Reaching $0.6000 (+3296%) in the resolution pool would take roughly $1.64M of buying, far more than the $10.8k traded here.
+     [CoinGecko on-chain] Solana mint 9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump
+       ANSEM / SOL            pumpswap         liq $678,039  vol24h $139,275
+       ANSEM / SOL            meteora          liq $105,002  vol24h $61,965
+       ANSEM / SOL            meteora          liq $13,575  vol24h $244
+
+data fetched 2026-12-14T01:47:25.253Z

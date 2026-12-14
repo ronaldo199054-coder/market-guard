@@ -7,7 +7,8 @@
     "start": "tsx src/server.ts",
     "web:build": "vite build --config web/vite.config.ts",
     "web:dev": "vite --config web/vite.config.ts",
-    "typecheck": "tsc -p ."
+    "typecheck": "tsc -p . && tsc -p test",
+    "test": "node --import tsx --test test/*.test.ts"
   },
   "license": "MIT",
   "devDependencies": {

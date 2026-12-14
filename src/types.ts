@@ -9,7 +9,7 @@ export interface Finding {
 }
 
 export interface CheckResult {
-  id: "resolution" | "liquidity" | "onchain" | "divergence";
+  id: "resolution" | "liquidity" | "onchain" | "divergence" | "longtail";
   title: string;
   /** 0 (safe) – 100 (very risky) for this dimension. */
   risk: number;
@@ -29,6 +29,7 @@ export interface MarketSnapshot {
   eventTitle?: string;
   marketTitle: string;
   category?: string;
+  subcategory?: string;
   status: string;
   openTime?: number; // unix seconds
   closeTime?: number; // unix seconds

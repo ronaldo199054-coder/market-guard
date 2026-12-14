@@ -4,7 +4,8 @@
  *         npx tsx src/cli.ts --fixture fixtures/<file>.json */
 import { readFileSync } from "node:fs";
 import { scoreMarket, scoreSnapshot } from "./score.js";
-import { listEvents } from "./sources/jupiter.js";
+import { listCryptoPriceEvents, listEvents } from "./sources/jupiter.js";
+import { MAJORS } from "./sources/assets.js";
 import { formatReport } from "./format.js";
 
 async function main() {
@@ -12,11 +13,12 @@ async function main() {
   const json = args.includes("--json");
   const rest = args.filter((a) => a !== "--json");
   if (!rest.length || rest[0] === "-h" || rest[0] === "--help") {
-    console.log("usage: market-guard <marketId|eventId|url> [--json]\n       market-guard --list [bisonfi|polymarket]\n       market-guard --fixture <file.json>");
+    console.log("usage: market-guard <marketId|eventId|url> [--json]\n       market-guard --list [bisonfi|polymarket|crypto]\n       market-guard --fixture <file.json>");
     process.exit(rest.length ? 0 : 1);
   }
   if (rest[0] === "--list") {
-    for (const e of await listEvents(rest[1])) {
+    const evs = rest[1] === "crypto" ? await listCryptoPriceEvents(16, MAJORS) : await listEvents(rest[1]);
+    for (const e of evs) {
       console.log(`${e.eventId}  ${e.title}`);
       for (const m of e.markets.slice(0, 4)) console.log(`    ${m.marketId}  ${m.title}  [${m.status}]`);
     }

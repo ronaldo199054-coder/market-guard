@@ -40,3 +40,11 @@ summary { cursor: pointer; margin: 0; list-style: none; } details[open] summary 
 .rules { white-space: pre-wrap; font-size: 13px; color: #a9abb8; }
 .muted { color: #8d90a0; font-size: 13px; } footer { margin: 36px 0; color: #6c6f7e; font-size: 12px; }
 @media (max-width: 640px) { .hero { flex-direction: column; text-align: center; } .facts { grid-template-columns: repeat(2, 1fr); } .dim { grid-template-columns: 100px 1fr 28px; } }
+.cgcard h3 span:first-child::before { content: "🦎 "; }
+.cgspot { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 8px 0; }
+.cgspot div { background: #10121a; border: 1px solid #262938; border-radius: 10px; padding: 8px 10px; } .cgspot span { display: block; font-size: 11px; color: #8d90a0; } .cgspot b { font-size: 15px; }
+b.up { color: #14f195; } b.down { color: #ff8fa3; }
+.vs { margin: 10px 0; } .vsrow { display: grid; grid-template-columns: 150px 1fr 64px; gap: 8px; align-items: center; font-size: 13px; margin: 6px 0; color: #c9cbd6; } .vsrow b { text-align: right; }
+.bar i.mk { background: #9945ff; } .bar i.cg { background: #8dc63f; }
+.pools { width: 100%; font-size: 13px; border-collapse: collapse; margin-top: 8px; } .pools th { text-align: left; color: #8d90a0; font-weight: 500; padding: 4px 0; } .pools td { padding: 5px 0; border-top: 1px solid #1f2230; }
+@media (max-width: 640px) { .cgspot { grid-template-columns: repeat(2, 1fr); } .vsrow { grid-template-columns: 110px 1fr 54px; } }
