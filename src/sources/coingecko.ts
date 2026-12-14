@@ -86,7 +86,9 @@ export async function cgGet<T = any>(url: string, opts: CgGetOptions): Promise<F
   const k = keyOf(url);
   const now = Date.now();
   const hit = mem.get(k) || readDisk(k);
-  if (hit && now - hit.at < opts.ttlMs) { mem.set(k, hit); return { data: hit.data as T, cachedAt: hit.at, stale: false, source: url }; }
+  // COINGECKO_CACHE_TTL_SCALE stretches every TTL (e.g. 10 for demos or very tight keyless limits).
+  const ttl = opts.ttlMs * (Number(process.env.COINGECKO_CACHE_TTL_SCALE) || 1);
+  if (hit && now - hit.at < ttl) { mem.set(k, hit); return { data: hit.data as T, cachedAt: hit.at, stale: false, source: url }; }
   if (inflight.has(k)) return inflight.get(k)!;
 
   const p = (async () => {

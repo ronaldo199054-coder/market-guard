@@ -6,7 +6,7 @@
 >
 > **New for the Superteam × CoinGecko "Long Tail" hackathon (Dec 2026):** a CoinGecko-powered check that compares each market's odds with the underlying asset's real price, and a long-tail token risk panel built on CoinGecko's Solana on-chain data. See [CoinGecko check](#coingecko-check-new-long-tail-dec-2026).
 >
-> **Long Tail demo video:** [docs/demo-longtail.mp4](docs/demo-longtail.mp4) (YouTube link: _to be added_)
+> **Long Tail demo video (2 min 2 s, narrated, English subtitles):** [docs/demo-longtail.mp4](docs/demo-longtail.mp4), recorded on live data 2026-12-14 · YouTube: _link to be added_
 
 **Demo video (98 s, narrated):** [YouTube](https://youtu.be/srQHwR7Xs_4) · [docs/demo.mp4](docs/demo.mp4), recorded on live mainnet data, 2026-12-02.
 
@@ -82,7 +82,7 @@ and computes a reference probability with a plain driftless lognormal model: `P(
 | `COINGECKO_API_KEY` (Demo) | `https://api.coingecko.com/api/v3` | `x-cg-demo-api-key` | `/onchain/...` on the same base |
 | none | `https://api.coingecko.com/api/v3` (keyless) | none | GeckoTerminal public API (`api.geckoterminal.com/api/v2`), CoinGecko's own on-chain API, same payloads |
 
-Every response is cached in memory and on disk (`.cache/coingecko`; TTL 2 min for prices, 10 min for pools, 6 h for history, 24 h for coin metadata). Requests are spaced per host, HTTP 429/5xx are retried with exponential backoff that honours `Retry-After`, and if CoinGecko keeps refusing, the last cached copy is served and marked stale. If nothing is available, the check says so and is not scored, so a rate limit never breaks a report.
+Every response is cached in memory and on disk (`.cache/coingecko`; TTL 2 min for prices, 10 min for pools, 6 h for history, 24 h for coin metadata). Requests are spaced per host, HTTP 429/5xx are retried with exponential backoff that honours `Retry-After`, and if CoinGecko keeps refusing, the last cached copy is served and marked stale (set `COINGECKO_CACHE_TTL_SCALE=10` to stretch every TTL when limits are very tight). If nothing is available, the check says so and is not scored, so a rate limit never breaks a report.
 
 **Use of Solana.** Markets come from Jupiter's Prediction API (Solana); program and mint checks read Solana mainnet RPC; the long-tail panel resolves each asset to its **SPL mint on Solana** and reads Solana DEX pools (PumpSwap, Raydium, Orca, Meteora) through CoinGecko's on-chain data, with Solscan links for every mint and GeckoTerminal links for every pool. When a market settles on a pool on another chain (e.g. CASHCAT on Robinhood Chain), the panel says so.
 

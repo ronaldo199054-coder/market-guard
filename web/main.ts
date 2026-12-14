@@ -96,7 +96,7 @@ function render(r: any) {
     ${r.summary.length ? `<div class="card why"><h3><span>Why this score</span></h3><ul>${r.summary.map((s: string) => `<li>${esc(s)}</li>`).join("")}</ul></div>` : ""}
     ${coingeckoBlock(r)}
     ${onchainBlock(r)}
-    ${r.checks.map((c: any) => `<details class="card"><summary><span>${esc(c.title)}</span><span>${c.weight ? c.risk + "/100" : "roadmap"}</span></summary>
+    ${r.checks.map((c: any) => `<details class="card"><summary><span>${esc(c.title)}</span><span>${c.weight ? c.risk + "/100" : "not scored"}</span></summary>
       <ul>${c.findings.map((f: any) => `<li class="${f.severity}">${esc(f.text)}</li>`).join("")}</ul></details>`).join("")}
     <details class="card"><summary><span>Resolution rules (as published)</span><span></span></summary><p class="rules">${esc(m.rules)}</p></details>
     <p class="muted">${esc(m.marketId)} · fetched ${esc(m.fetchedAt)} · <a href="?m=${encodeURIComponent(m.marketId)}">link to this check</a></p>`;
