@@ -49,7 +49,7 @@ CoinGecko is the only price and DEX data source for the new feature:
 ## Links
 
 - **Repo:** https://github.com/ronaldo199054-coder/market-guard
-- **Demo video (YouTube):** `<YOUTUBE_LINK_TO_BE_ADDED>` (local file: `docs/demo-longtail.mp4`, 2:02)
+- **Demo video (YouTube):** `https://youtu.be/PwjL_XF1-5E` (local file: `docs/demo-longtail.mp4`, 2:02)
 - **X:** @oniubility
 
 ## Built during the hackathon
